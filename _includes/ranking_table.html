@@ -1,0 +1,12 @@
+{% if page.tiers %}
+  {% for t in page.tiers %}
+    <h2>{{ t.name }}</h2>
+    <ol>
+      {% for i in t.items %}
+        <li>{{ i.player }} ({{ i.pos }}){% if i.note %} — {{ i.note }}{% endif %}</li>
+      {% endfor %}
+    </ol>
+  {% endfor %}
+{% endif %}
+
+

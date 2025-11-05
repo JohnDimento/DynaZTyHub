@@ -1,0 +1,14 @@
+{% if page.rounds %}
+  {% for r in page.rounds %}
+    <h2>Round {{ r.number }}</h2>
+    <ol>
+      {% for p in r.picks %}
+        <li>#{{ p.overall }} — {{ p.team }}: {{ p.player }} ({{ p.pos }})
+          {% if p.note %} — {{ p.note }}{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  {% endfor %}
+{% endif %}
+
+

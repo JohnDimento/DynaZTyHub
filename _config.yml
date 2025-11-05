@@ -1,0 +1,57 @@
+title: Adrian Charania Dynasty Hub
+description: Dynasty mock drafts, rookie rankings, trade news, tweets, blogs, and DynaZTy stats.
+url: ""  # Set to https://your-username.github.io for production
+baseurl: /adrian-charania   # remove if publishing to <username>.github.io root
+
+markdown: kramdown
+theme: minima
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+collections:
+  news:
+    output: true
+    permalink: /news/:name/
+  blog:
+    output: true
+    permalink: /blog/:name/
+  mocks:
+    output: true
+    permalink: /mocks/:name/
+  rankings:
+    output: true
+    permalink: /rankings/:name/
+  trades:
+    output: true
+    permalink: /trades/:name/
+  tweets:
+    output: true
+    permalink: /tweets/:name/
+
+defaults:
+  - scope: { path: "news" }
+    values: { layout: post, type: news }
+  - scope: { path: "blog" }
+    values: { layout: post, type: blog }
+  - scope: { path: "mocks" }
+    values: { layout: mock, type: mock }
+  - scope: { path: "rankings" }
+    values: { layout: ranking, type: ranking }
+  - scope: { path: "trades" }
+    values: { layout: post, type: trade }
+  - scope: { path: "" }
+    values:
+      image: /assets/img/og-default.jpg
+
+# navigation
+nav:
+  - { title: "News", url: "/news/" }
+  - { title: "Blog", url: "/blog/" }
+  - { title: "Rankings", url: "/rankings/" }
+  - { title: "Mocks", url: "/mocks/" }
+  - { title: "Trades", url: "/trades/" }
+  - { title: "Tweets", url: "/tweets/" }
+  - { title: "Stats", url: "/stats/" }
+
